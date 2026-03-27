@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matruchhaya Technology – Industrial Textile Machines</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;600;700&family=Barlow+Condensed:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --steel: #1a1e26;
+    --iron: #0d0f14;
+    --rust: #e84d1c;
+    --amber: #f5a623;
+    --chrome: #c8cdd8;
+    --mist: #8a909e;
+    --white: #f0f2f5;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--iron);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 10px; height: 10px;
+    background: var(--rust);
+    border-radius: 50%;
+    position: fixed; z-index: 9999;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s, width 0.2s, height 0.2s;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--rust);
+    border-radius: 50%;
+    position: fixed; z-index: 9998;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    transition: all 0.15s ease;
+    opacity: 0.6;
+  }
+  a:hover ~ .cursor, button:hover ~ .cursor { width: 20px; height: 20px; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4vw;
+    background: rgba(13, 15, 20, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(232, 77, 28, 0.2);
+  }
+
+  .logo {
+    display: flex; align-items: center; gap: 14px;
+    text-decoration: none;
+  }
+
+  .logo-icon {
+    width: 48px; height: 48px;
+    background: var(--rust);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.05em;
+    color: white;
+    clip-path: polygon(10% 0%, 90% 0%, 100% 10%, 100% 90%, 90% 100%, 10% 100%, 0% 90%, 0% 10%);
+  }
+
+  .logo-text {
+    display: flex; flex-direction: column;
+    line-height: 1;
+  }
+  .logo-text span:first-child {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.1em;
+    color: var(--white);
+  }
+  .logo-text span:last-child {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--mist);
+  }
+
+  .nav-links {
+    display: flex; gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mist);
+    text-decoration: none;
+    position: relative;
+    transition: color 0.3s;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: -4px; left: 0; right: 0; height: 1px;
+    background: var(--rust);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  .nav-cta {
+    background: var(--rust);
+    color: white !important;
+    padding: 0.55rem 1.4rem;
+    font-family: 'Barlow Condensed', sans-serif !important;
+    font-size: 0.8rem !important;
+    letter-spacing: 0.2em !important;
+    text-decoration: none;
+    clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+    transition: background 0.3s !important;
+  }
+  .nav-cta:hover { background: #c43d10 !important; }
+  .nav-cta::after { display: none !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 0 4vw;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 70% 50%, rgba(232, 77, 28, 0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 20% 80%, rgba(245, 166, 35, 0.05) 0%, transparent 50%);
+  }
+
+  /* Industrial grid lines */
+  .hero-bg::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(200,205,216,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,205,216,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  /* Diagonal accent bar */
+  .hero-bg::after {
+    content: '';
+    position: absolute;
+    top: -20%; right: -5%;
+    width: 45%; height: 140%;
+    background: linear-gradient(180deg, rgba(26,30,38,0.9) 0%, rgba(13,15,20,0.5) 100%);
+    transform: skewX(-8deg);
+    border-left: 2px solid rgba(232, 77, 28, 0.3);
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 680px;
+    animation: fadeUp 0.9s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 1.5rem;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 32px; height: 1px;
+    background: var(--rust);
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--rust);
+    display: block;
+  }
+
+  .hero p {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--chrome);
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+
+  .hero-btns {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--rust);
+    color: white;
+    padding: 0.9rem 2rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s;
+    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+    font-weight: 700;
+  }
+  .btn-primary:hover { background: #c43d10; transform: translateX(4px); }
+
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    border: 1px solid rgba(200,205,216,0.3);
+    color: var(--chrome);
+    padding: 0.9rem 2rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  .btn-outline:hover { border-color: var(--rust); color: var(--white); }
+
+  .hero-stats {
+    position: absolute; bottom: 3rem; right: 4vw;
+    display: flex; gap: 3rem;
+    z-index: 2;
+    animation: fadeUp 0.9s 0.3s ease both;
+  }
+
+  .stat { text-align: right; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem;
+    line-height: 1;
+    color: var(--white);
+  }
+  .stat-num span { color: var(--rust); font-size: 1.8rem; }
+  .stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--mist);
+    font-family: 'Barlow Condensed', sans-serif;
+  }
+
+  /* TICKER */
+  .ticker {
+    background: var(--rust);
+    padding: 0.8rem 0;
+    overflow: hidden;
+    position: relative;
+  }
+  .ticker-inner {
+    display: flex;
+    animation: ticker 25s linear infinite;
+    white-space: nowrap;
+  }
+  .ticker-item {
+    display: inline-flex; align-items: center; gap: 1rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: white;
+    padding: 0 2rem;
+    font-weight: 700;
+  }
+  .ticker-dot { width: 4px; height: 4px; background: rgba(255,255,255,0.5); border-radius: 50%; }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* PRODUCTS */
+  section { padding: 7rem 4vw; }
+
+  .section-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--rust);
+    display: flex; align-items: center; gap: 0.8rem;
+    margin-bottom: 1rem;
+  }
+  .section-tag::before {
+    content: '';
+    width: 24px; height: 1px;
+    background: var(--rust);
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    letter-spacing: 0.04em;
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .section-subtitle {
+    color: var(--mist);
+    font-size: 1rem;
+    line-height: 1.7;
+    font-weight: 300;
+    max-width: 500px;
+    margin-bottom: 4rem;
+  }
+
+  /* Products grid */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5px;
+    background: rgba(200,205,216,0.08);
+  }
+
+  .product-card {
+    background: var(--steel);
+    padding: 2.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s;
+    cursor: none;
+  }
+  .product-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--rust);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s;
+  }
+  .product-card:hover { background: #1e2330; }
+  .product-card:hover::before { transform: scaleX(1); }
+
+  .product-icon {
+    width: 56px; height: 56px;
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+  .product-icon svg { width: 100%; height: 100%; }
+
+  .product-num {
+    position: absolute; top: 1.5rem; right: 1.5rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    color: rgba(200,205,216,0.05);
+    line-height: 1;
+  }
+
+  .product-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+    transition: color 0.3s;
+  }
+  .product-card:hover h3 { color: var(--rust); }
+
+  .product-card p {
+    font-size: 0.9rem;
+    color: var(--mist);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .product-arrow {
+    margin-top: 1.5rem;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rust);
+    opacity: 0;
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .product-card:hover .product-arrow { opacity: 1; transform: translateX(4px); }
+
+  /* WHY US */
+  .why-section {
+    background: var(--steel);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    padding: 0;
+  }
+
+  .why-left {
+    padding: 7rem 4vw;
+    border-right: 1px solid rgba(200,205,216,0.08);
+  }
+
+  .why-right {
+    padding: 7rem 4vw;
+  }
+
+  .feature-list {
+    display: flex; flex-direction: column; gap: 2rem;
+  }
+
+  .feature {
+    display: flex; gap: 1.2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(200,205,216,0.07);
+  }
+  .feature:last-child { border-bottom: none; padding-bottom: 0; }
+
+  .feature-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    color: var(--rust);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .feature-body h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+    font-weight: 700;
+  }
+  .feature-body p {
+    font-size: 0.88rem;
+    color: var(--mist);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .big-stat-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 1rem;
+  }
+
+  .big-stat {
+    padding: 2rem;
+    background: var(--iron);
+    position: relative;
+    overflow: hidden;
+  }
+  .big-stat::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--rust), transparent);
+  }
+  .big-stat-n {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    line-height: 1;
+    color: var(--white);
+  }
+  .big-stat-n em {
+    font-style: normal; color: var(--rust); font-size: 2rem;
+  }
+  .big-stat-l {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mist);
+    font-family: 'Barlow Condensed', sans-serif;
+    margin-top: 0.3rem;
+  }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--iron);
+    padding: 7rem 4vw;
+  }
+
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: start;
+  }
+
+  .contact-info { }
+
+  .contact-methods { display: flex; flex-direction: column; gap: 2rem; margin-top: 3rem; }
+
+  .contact-method {
+    display: flex; gap: 1.2rem; align-items: flex-start;
+  }
+  .contact-method-icon {
+    width: 40px; height: 40px;
+    background: rgba(232,77,28,0.12);
+    border: 1px solid rgba(232,77,28,0.3);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .contact-method-icon svg { width: 18px; height: 18px; }
+  .contact-method-body label {
+    display: block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 0.3rem;
+  }
+  .contact-method-body span {
+    font-size: 1rem;
+    color: var(--white);
+    font-weight: 300;
+  }
+  .contact-method-body a {
+    color: var(--white); text-decoration: none;
+    font-size: 1rem; font-weight: 300;
+    transition: color 0.3s;
+  }
+  .contact-method-body a:hover { color: var(--rust); }
+
+  /* FORM */
+  .contact-form { }
+
+  .form-group { margin-bottom: 1.2rem; }
+
+  .form-group label {
+    display: block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--mist);
+    margin-bottom: 0.5rem;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    background: var(--steel);
+    border: 1px solid rgba(200,205,216,0.1);
+    color: var(--white);
+    padding: 0.85rem 1rem;
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.3s;
+    appearance: none;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    border-color: var(--rust);
+  }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .whatsapp-btn {
+    display: inline-flex; align-items: center; gap: 0.8rem;
+    background: #25D366;
+    color: white;
+    padding: 1rem 2rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-weight: 700;
+    margin-top: 1rem;
+    width: 100%;
+    justify-content: center;
+    transition: background 0.3s;
+    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+  }
+  .whatsapp-btn:hover { background: #1aad52; }
+
+  /* FOOTER */
+  footer {
+    background: #070809;
+    padding: 3rem 4vw;
+    border-top: 1px solid rgba(200,205,216,0.06);
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+
+  .footer-copy {
+    font-size: 0.8rem;
+    color: var(--mist);
+    letter-spacing: 0.05em;
+  }
+
+  .footer-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+  .footer-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mist);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--rust); }
+
+  /* SCROLL ANIMATIONS */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .why-section { grid-template-columns: 1fr; }
+    .why-left { border-right: none; border-bottom: 1px solid rgba(200,205,216,0.08); }
+    .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .hero-stats { position: static; margin-top: 3rem; justify-content: flex-start; }
+    .hero { flex-direction: column; justify-content: center; padding-top: 6rem; }
+    .big-stat-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    .form-row { grid-template-columns: 1fr; }
+    .big-stat-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-icon">MT</div>
+    <div class="logo-text">
+      <span>Matruchhaya</span>
+      <span>Technology</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#products">Machines</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="https://wa.me/917862939377" class="nav-cta" target="_blank">WhatsApp Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Surat, India · Industrial Textile Machinery</div>
+    <h1>
+      Built for<br>
+      <em>Precision.</em>
+      Delivered<br>Fast.
+    </h1>
+    <p>Hot fix machines, Jarkan Shaking, Shirt Printing, and Live Gumming — industrial-grade textile equipment engineered for maximum productivity.</p>
+    <div class="hero-btns">
+      <a href="#products" class="btn-primary">View Machines &rarr;</a>
+      <a href="#contact" class="btn-outline">Get a Quote</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">185<span>+</span></div>
+      <div class="stat-label">Followers</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">16<span>+</span></div>
+      <div class="stat-label">Following</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">4<span>★</span></div>
+      <div class="stat-label">Machines</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item"><span class="ticker-dot"></span> Hot Fix Machines</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> Jarkan Shaking Machine</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> Shirt Printing</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> Live Gumming Machine</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> CNC Machines</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> Based in Surat</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> Delivered with Precision</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> Hot Fix Machines</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> Jarkan Shaking Machine</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> Shirt Printing</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> Live Gumming Machine</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> CNC Machines</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> Based in Surat</span>
+    <span class="ticker-item"><span class="ticker-dot"></span> Delivered with Precision</span>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="section-tag">Our Machines</div>
+  <h2 class="section-title">Industrial <br>Equipment</h2>
+  <p class="section-subtitle">Every machine we build is engineered for the demands of modern textile production — fast, accurate, and built to last.</p>
+
+  <div class="products-grid reveal">
+    <div class="product-card">
+      <div class="product-num">01</div>
+      <div class="product-icon">
+        <svg viewBox="0 0 56 56" fill="none">
+          <rect x="8" y="20" width="40" height="24" rx="2" stroke="#e84d1c" stroke-width="2"/>
+          <rect x="16" y="12" width="24" height="10" rx="1" stroke="#c8cdd8" stroke-width="1.5"/>
+          <circle cx="20" cy="35" r="4" stroke="#e84d1c" stroke-width="2"/>
+          <circle cx="36" cy="35" r="4" stroke="#e84d1c" stroke-width="2"/>
+          <line x1="24" y1="35" x2="32" y2="35" stroke="#c8cdd8" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <h3>Hot Fix Machine</h3>
+      <p>High-precision thermal bonding system designed for embellishment work — stones, studs, and rhinestones applied with perfect accuracy.</p>
+      <div class="product-arrow">Learn More &rarr;</div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-num">02</div>
+      <div class="product-icon">
+        <svg viewBox="0 0 56 56" fill="none">
+          <rect x="10" y="14" width="36" height="28" rx="2" stroke="#e84d1c" stroke-width="2"/>
+          <line x1="18" y1="14" x2="18" y2="42" stroke="#c8cdd8" stroke-width="1"/>
+          <line x1="28" y1="14" x2="28" y2="42" stroke="#c8cdd8" stroke-width="1"/>
+          <line x1="38" y1="14" x2="38" y2="42" stroke="#c8cdd8" stroke-width="1"/>
+          <path d="M10 24 Q28 20 46 24" stroke="#e84d1c" stroke-width="1.5" fill="none"/>
+          <path d="M10 34 Q28 30 46 34" stroke="#e84d1c" stroke-width="1.5" fill="none"/>
+        </svg>
+      </div>
+      <h3>Jarkan Shaking Machine</h3>
+      <p>Vibration-controlled shaking mechanism that ensures even distribution of Jarkan crystals for flawless textile finishing.</p>
+      <div class="product-arrow">Learn More &rarr;</div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-num">03</div>
+      <div class="product-icon">
+        <svg viewBox="0 0 56 56" fill="none">
+          <rect x="8" y="10" width="40" height="36" rx="2" stroke="#e84d1c" stroke-width="2"/>
+          <rect x="14" y="16" width="28" height="20" rx="1" stroke="#c8cdd8" stroke-width="1.5"/>
+          <line x1="14" y1="40" x2="42" y2="40" stroke="#e84d1c" stroke-width="2"/>
+          <circle cx="28" cy="26" r="6" stroke="#c8cdd8" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <h3>Shirt Printing Machine</h3>
+      <p>Commercial-grade DTG and screen printing equipment for high-volume garment production with crisp, durable results.</p>
+      <div class="product-arrow">Learn More &rarr;</div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-num">04</div>
+      <div class="product-icon">
+        <svg viewBox="0 0 56 56" fill="none">
+          <rect x="6" y="18" width="44" height="22" rx="2" stroke="#e84d1c" stroke-width="2"/>
+          <rect x="18" y="10" width="20" height="10" rx="1" stroke="#c8cdd8" stroke-width="1.5"/>
+          <circle cx="14" cy="29" r="3" fill="#e84d1c" opacity="0.7"/>
+          <circle cx="28" cy="29" r="3" fill="#e84d1c" opacity="0.4"/>
+          <circle cx="42" cy="29" r="3" fill="#e84d1c" opacity="0.7"/>
+          <line x1="6" y1="40" x2="50" y2="40" stroke="#c8cdd8" stroke-width="1" opacity="0.5"/>
+        </svg>
+      </div>
+      <h3>Live Gumming Machine</h3>
+      <p>Continuous adhesive application system for real-time garment assembly, offering precision dispensing and high-speed operation.</p>
+      <div class="product-arrow">Learn More &rarr;</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<div class="why-section" id="about">
+  <div class="why-left">
+    <div class="section-tag">Why Choose Us</div>
+    <h2 class="section-title">Trusted by<br>Textile Makers</h2>
+    <p class="section-subtitle">From small workshops to large-scale factories, our machines power the production lines of garment makers across India.</p>
+
+    <div class="feature-list reveal">
+      <div class="feature">
+        <div class="feature-num">01</div>
+        <div class="feature-body">
+          <h4>Precision Engineering</h4>
+          <p>Every machine is calibrated and tested before delivery. No shortcuts — your production line deserves the best.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-num">02</div>
+        <div class="feature-body">
+          <h4>End-to-End Support</h4>
+          <p>From installation to maintenance, our team is always a call or WhatsApp away to keep your line running.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-num">03</div>
+        <div class="feature-body">
+          <h4>Nationwide Delivery</h4>
+          <p>Based in Surat, we ship and install across India. We've delivered machines from Gujarat to every corner of the country.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-num">04</div>
+        <div class="feature-body">
+          <h4>Competitive Pricing</h4>
+          <p>Industrial-quality machinery at prices designed for Indian manufacturers. No inflated imports — built here, for you.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="why-right">
+    <div class="section-tag">By the Numbers</div>
+    <h2 class="section-title">Our<br>Track Record</h2>
+    <div class="big-stat-grid reveal">
+      <div class="big-stat">
+        <div class="big-stat-n">4<em>+</em></div>
+        <div class="big-stat-l">Machine Types</div>
+      </div>
+      <div class="big-stat">
+        <div class="big-stat-n">100<em>%</em></div>
+        <div class="big-stat-l">Quality Tested</div>
+      </div>
+      <div class="big-stat">
+        <div class="big-stat-n">24<em>hr</em></div>
+        <div class="big-stat-l">Support Response</div>
+      </div>
+      <div class="big-stat">
+        <div class="big-stat-n">Pan<em>-IN</em></div>
+        <div class="big-stat-l">Delivery Network</div>
+      </div>
+    </div>
+
+    <div style="margin-top: 3rem; padding: 2rem; background: var(--iron); border-left: 3px solid var(--rust);">
+      <div style="font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; margin-bottom: 0.5rem; letter-spacing: 0.05em;">Textile Company · Surat, Gujarat</div>
+      <p style="font-size: 0.9rem; color: var(--mist); line-height: 1.7; font-weight: 300;">Matruchhaya Technology is a Surat-based textile machinery company specializing in hot fix, shaking, printing, and gumming solutions for the garment and fabric industry.</p>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="section-tag">Get in Touch</div>
+      <h2 class="section-title">Let's Talk<br>Machines</h2>
+      <p style="color: var(--mist); font-size: 1rem; line-height: 1.7; font-weight: 300; max-width: 400px;">Ready to upgrade your production? Reach out via WhatsApp, call, or fill the form — we'll get back to you fast.</p>
+
+      <div class="contact-methods">
+        <div class="contact-method">
+          <div class="contact-method-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#e84d1c" stroke-width="2">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 14 19.79 19.79 0 0 1 1.61 5.41 2 2 0 0 1 3.6 3h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 10.6a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.72 18Z"/>
+            </svg>
+          </div>
+          <div class="contact-method-body">
+            <label>Phone / WhatsApp</label>
+            <a href="tel:+917862939377">+91 78629 39377</a>
+          </div>
+        </div>
+
+        <div class="contact-method">
+          <div class="contact-method-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#e84d1c" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+          </div>
+          <div class="contact-method-body">
+            <label>Location</label>
+            <span>Surat, Gujarat, India</span>
+          </div>
+        </div>
+
+        <div class="contact-method">
+          <div class="contact-method-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#e84d1c" stroke-width="2">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+            </svg>
+          </div>
+          <div class="contact-method-body">
+            <label>Facebook</label>
+            <a href="https://www.facebook.com/MatruchhayaTechnology" target="_blank">@MatruchhayaTechnology</a>
+          </div>
+        </div>
+      </div>
+
+      <a href="https://wa.me/917862939377" target="_blank" class="whatsapp-btn" style="margin-top: 2.5rem; max-width: 320px;">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+        Chat on WhatsApp
+      </a>
+    </div>
+
+    <div class="contact-form">
+      <div class="section-tag">Send an Enquiry</div>
+      <br>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="Full name">
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="+91 XXXXX XXXXX">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Machine Interested In</label>
+        <select>
+          <option value="">Select a machine...</option>
+          <option>Hot Fix Machine</option>
+          <option>Jarkan Shaking Machine</option>
+          <option>Shirt Printing Machine</option>
+          <option>Live Gumming Machine</option>
+          <option>Multiple / Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>City / State</label>
+        <input type="text" placeholder="Where are you based?">
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Tell us about your requirements, quantity, timeline..."></textarea>
+      </div>
+      <button onclick="handleSubmit()" style="width:100%; padding:1rem; background:var(--rust); color:white; border:none; font-family:'Barlow Condensed',sans-serif; font-size:1rem; letter-spacing:0.2em; text-transform:uppercase; font-weight:700; cursor:pointer; clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%); transition:background 0.3s;" onmouseover="this.style.background='#c43d10'" onmouseout="this.style.background='var(--rust)'">
+        Send Enquiry &rarr;
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-copy">
+    &copy; 2024 Matruchhaya Technology · Surat, Gujarat · All rights reserved
+  </div>
+  <ul class="footer-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#products">Machines</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</footer>
+
+<script>
+  // Cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+    setTimeout(() => {
+      ring.style.left = e.clientX + 'px';
+      ring.style.top = e.clientY + 'px';
+    }, 60);
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Nav active state
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    nav.style.background = window.scrollY > 50 ? 'rgba(7,8,9,0.95)' : 'rgba(13,15,20,0.85)';
+  });
+
+  function handleSubmit() {
+    alert('Thank you for your enquiry! We will contact you shortly on WhatsApp or phone.');
+  }
+</script>
+</body>
+</html>
